@@ -1,0 +1,69 @@
+COMO GERAR O APK (pelo navegador do computador)
+
+1. No github.com, crie um repositório novo (pode ser privado).
+2. Envie TODO o conteúdo desta pasta, mantendo as subpastas
+   (app, build.gradle, settings.gradle, gradle.properties).
+3. A pasta oculta .github pode não subir pelo arrastar. Para garantir:
+   "Add file" > "Create new file", digite o nome  .github/workflows/build.yml
+   e cole o conteúdo do arquivo build.yml. Clique em "Commit changes".
+4. Abra a aba "Actions". O "Gerar APK" roda sozinho (3 a 6 minutos).
+   Se falhar, abra a execução e copie o erro.
+5. Na execução concluída (check verde), em "Artifacts", baixe DiarioTreino-apk.
+6. Descompacte, envie o app-debug.apk para o celular e instale.
+   IMPORTANTE: esta versão usa uma chave de assinatura fixa. Se já tiver o app
+   instalado de builds antigos, desinstale UMA vez (faça backup antes). Depois
+   disso, as próximas versões instalam por cima sem problema.
+7. O widget foi removido desta versão. Se ainda houver o widget antigo na tela
+   inicial, remova-o ANTES de instalar (segure e arraste para "Remover").
+
+
+=== WIDGETS (versão 1.1) ===
+Dois widgets para a tela inicial:
+ - "Registrar carga (lista)": mostra os exercícios do treino atual; toque num exercício
+   para registrar a carga. O botão "+ Exercício" cria um exercício novo.
+ - "Atalho rápido": dois botões (Registrar carga / + Exercício).
+Como adicionar: no app, engrenagem > aba "Widgets" > "Adicionar à tela inicial"
+(ou segure um espaço vazio da tela inicial > Widgets > Diário de Treino).
+Na mesma aba: escolher quais exercícios a lista mostra (treino atual, todos ou um grupo),
+atualizar os widgets e ver registros pendentes.
+Os registros feitos no widget entram numa fila e são gravados pelo app (sem risco de
+sobrescrever dados). Abra o app uma vez após instalar para os widgets carregarem os exercícios.
+Se o app ainda tiver o aviso antigo de "widget removido": ignore, os widgets voltaram.
+
+
+=== NOVIDADES (peso e histórico) ===
+ - Widget "Registrar peso": mostra o último peso e a variação. Toque nele (ou em "Informar peso"),
+   digite o peso de hoje e toque em Salvar. O valor entra na fila e é gravado pelo app na aba Corpo
+   (um peso digitado duas vezes no mesmo dia substitui o anterior). O widget do Android não aceita
+   campo de texto dentro dele, por isso o campo abre numa janelinha com o teclado.
+   Adicionar: engrenagem > Widgets > "Registrar peso" (ou Widgets da tela inicial > Diário de Treino).
+ - Aba "Histórico": editar ou apagar registros antigos de exercícios, peso, medidas, dieta e água,
+   inclusive corrigindo datas. Gráficos e resumos atualizam sozinhos.
+
+=== WIDGET "DIETA E ÁGUA" ===
+ - Barra de progresso da água de hoje (ex.: "Água 1,25 / 4 L · 31%") e botão "+ Água" (soma 250 ml por toque).
+ - Um botão por refeição do plano ativo no app (Cutting ou Bulking): toque para marcar como realizada (✓, verde)
+   e toque de novo para desmarcar. O topo mostra quantas refeições foram feitas e as kcal consumidas.
+ - Tudo entra na aba Dieta do app (a mesma fila dos outros widgets). Se você trocar de plano no app,
+   o widget acompanha. Abra o app uma vez após instalar para o widget carregar as refeições.
+ - Adicionar: engrenagem > Widgets > "Dieta e água" (ou Widgets da tela inicial > Diário de Treino).
+   Tamanho mínimo sugerido: 4 colunas x 3 linhas (aceita redimensionar).
+
+
+=== EXPORTAR PARA EXCEL (versão 1.2) ===
+ - No app: engrenagem > aba "Dados" > "Baixar planilha (.xlsx)".
+ - O arquivo DiarioTreino-AAAA-MM-DD.xlsx é salvo na pasta Downloads do celular
+   (se já existir um com o mesmo nome, o Android acrescenta "(1)"). Abra pelo app Arquivos,
+   Excel ou Google Planilhas.
+ - Abas da planilha:
+     Exercícios: exercício, grupo, treino, data, academia, carga, unidade, reps, séries,
+                 inclinação, km/h, calorias e observação de cada registro.
+     Peso:       data, peso (kg), variação em relação à pesagem anterior e fase (Cutting/Bulking).
+     Medidas:    data, fase e todas as medidas em cm.
+ - Inclui o histórico antigo e tudo que você adicionou ou editou no app (registros apagados não entram).
+ - Os treinos antigos sem data registrada ficam com a coluna Data vazia (a coluna Treino identifica).
+
+
+=== BACKUP (versao 1.3) ===
+Engrenagem > aba "Dados": "Salvar backup" grava um arquivo .json na pasta Downloads; "Restaurar de arquivo" le o .json, mostra o resumo e pede confirmacao. Os dados anteriores ficam guardados e podem ser recuperados em "Desfazer ultima restauracao".
+Antes de atualizar o APK ou desinstalar, salve um backup e guarde o arquivo fora do celular.

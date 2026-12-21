@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="QLight" parent="@android:style/Theme.Material.Light.Dialog">
+        <item name="android:windowBackground">@drawable/w_bg_light</item>
+    </style>
+    <style name="QDark" parent="@android:style/Theme.Material.Dialog">
+        <item name="android:windowBackground">@drawable/w_bg_dark</item>
+    </style>
+</resources>

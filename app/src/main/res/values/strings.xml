@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wd_list">Lista de exercícios: toque para registrar uma carga ou criar um exercício novo.</string>
+    <string name="wd_quick">Atalho rápido: registrar carga e criar exercício.</string>
+    <string name="wd_weight">Peso: mostra o último peso e permite registrar o peso de hoje direto do widget.</string>
+    <string name="wd_diet">Dieta e água: barra de progresso da água, botão para adicionar água e um botão por refeição.</string>
+</resources>
