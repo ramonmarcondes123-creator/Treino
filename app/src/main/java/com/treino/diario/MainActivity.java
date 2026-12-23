@@ -47,42 +47,6 @@ public class MainActivity extends Activity {
         if (web != null) web.evaluateJavascript("window.takeW&&takeW();window.drainQ&&drainQ()", null);
     }
 
-    private static final int REQ_BACKUP = 4711;
-
-    /** Abre o seletor de arquivos para restaurar um backup (.json). */
-    void pickBackup() {
-        runOnUiThread(() -> {
-            try {
-                android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_OPEN_DOCUMENT);
-                i.addCategory(android.content.Intent.CATEGORY_OPENABLE);
-                i.setType("*/*");
-                startActivityForResult(i, REQ_BACKUP);
-            } catch (Exception e) {
-                if (web != null) web.evaluateJavascript("importBackup('')", null);
-            }
-        });
-    }
-
-    @Override
-    protected void onActivityResult(int req, int res, android.content.Intent data) {
-        super.onActivityResult(req, res, data);
-        if (req != REQ_BACKUP || res != RESULT_OK || data == null || data.getData() == null || web == null) return;
-        String txt = "";
-        try (java.io.InputStream in = getContentResolver().openInputStream(data.getData());
-             java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream()) {
-            if (in != null) {
-                byte[] b = new byte[8192];
-                int n;
-                while ((n = in.read(b)) > 0) {
-                    out.write(b, 0, n);
-                    if (out.size() > 20 * 1024 * 1024) { out.reset(); break; } // arquivo grande demais
-                }
-                txt = out.toString("UTF-8");
-            }
-        } catch (Exception e) { txt = ""; }
-        web.evaluateJavascript("window.importBackup&&importBackup(" + JSONObject.quote(txt) + ")", null);
-    }
-
     @Override
     protected void onDestroy() {
         if (QuickActivity.app == this) QuickActivity.app = null;
@@ -189,11 +153,6 @@ public class MainActivity extends Activity {
                     : "diet".equals(type) ? TreinoDietWidget.class : TreinoWidget.class;
                 return m.requestPinAppWidget(new ComponentName(c, k), null, null) ? "ok" : "error";
             } catch (Exception x) { return "error"; }
-        }
-
-        @JavascriptInterface
-        public void pickBackup() {
-            if (QuickActivity.app != null) QuickActivity.app.pickBackup();
         }
 
         /** Salva um arquivo (base64) na pasta Downloads. Devolve "ok|nome" ou "error". */

@@ -64,6 +64,37 @@ Se o app ainda tiver o aviso antigo de "widget removido": ignore, os widgets vol
  - Os treinos antigos sem data registrada ficam com a coluna Data vazia (a coluna Treino identifica).
 
 
-=== BACKUP (versao 1.3) ===
-Engrenagem > aba "Dados": "Salvar backup" grava um arquivo .json na pasta Downloads; "Restaurar de arquivo" le o .json, mostra o resumo e pede confirmacao. Os dados anteriores ficam guardados e podem ser recuperados em "Desfazer ultima restauracao".
-Antes de atualizar o APK ou desinstalar, salve um backup e guarde o arquivo fora do celular.
+=== DIETA EDITÁVEL (versão 1.3) ===
+ - Aba Dieta: em cada refeição, "Editar refeição e alimentos". Dá para renomear, mudar a quantidade
+   de cada alimento (as calorias e macros da refeição, do dia e do plano recalculam na hora),
+   remover alimentos, adicionar alimentos, subir/descer a refeição ou excluí-la.
+ - "+ Adicionar refeição" cria uma refeição nova (você escolhe a posição).
+ - Os alimentos para adicionar vêm da Lista de compras (valores de carb/prot/gord da própria lista).
+   "Carne moída patinho" não traz quantidade na lista: foi assumido 100 g.
+   Alimentos sem valores na lista (café, brócolis etc.): use "Outro alimento", informe os valores
+   e marque "Guardar na lista de alimentos" para reaproveitar depois.
+ - kcal = 4 x carb + 4 x prot + 9 x gord (mesma conta de antes).
+ - "Restaurar plano original" (aparece só em plano editado) volta ao plano de fábrica.
+ - Refeições excluídas somem da Dieta e do widget, mas o histórico de dias passados continua
+   contando as calorias delas. Alterar quantidades também recalcula as calorias dos dias passados.
+ - O widget "Dieta e água" acompanha as refeições novas/removidas (abra o app uma vez para atualizar).
+
+
+=== VERSÃO 1.4: CARDIO E LISTAS DE COMPRAS ===
+ - Corrigido: o cardio lançado pelo app aparecia com "incl. 0" no histórico; agora mostra a inclinação
+   digitada (os dados já estavam salvos certos, era só a exibição).
+ - Aba Dieta > Lista de compras agora tem uma lista de tarefas para cada tipo de alimento:
+   Carboidratos e grãos, Proteínas, Laticínios, Frutas, Legumes e verduras, Gorduras e pastas,
+   e Bebidas, doces e outros. Cada lista mostra o progresso (ex.: 2/5), pode ser recolhida,
+   permite marcar itens, adicionar itens seus (digite e toque em + ou Enter), remover itens (✕)
+   e "Desmarcar esta lista". "Restaurar itens removidos" traz de volta os itens de fábrica removidos.
+
+
+=== v1.5 ===
+Dieta Bulking atualizada (6 refeicoes: Pre treino, Pos treino, Almoco, Lanche da tarde, Jantar, Ceia). Leite semi desnatado corrigido para 1 xicara (200 ml).
+
+=== v1.6 ===
+Dieta: cada alimento agora tem uma caixa de marcar. Marcar todos os alimentos registra a refeicao; desmarcar um desfaz o registro.
+
+=== v1.7 ===
+Goma de tapioca 70g corrigida (TACO: 82g carb/100g) -> Bulking ~3150 kcal.
